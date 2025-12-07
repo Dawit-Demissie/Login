@@ -1,0 +1,44 @@
+body{
+    background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(5px);
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 50px;
+    border: 1px solid rgb(255, 000, 255);
+    border-radius: 15px;
+    margin: 100px auto;
+    width: 50%;
+}
+body.hover{
+    background-color: rgba(255, 255, 000, 0.8);
+    color:rebeccapurple;
+    cursor: pointer;
+    backdrop-filter: blur(5px);
+    filter: brightness(0.8);
+    transform: scale(1.05);
+    transition: all 0.3s ease;
+}
+h1{
+  color: rgb(255, 0, 255);
+  font-size: 3em;
+}
+h2{
+  color: rgb(0, 255, 255);
+  font-weight: 600;
+}
+h3{
+  color:aliceblue;
+  font-style:italic
+}
+h4{
+  color: lightgreen;
+  font-family: Arial, Helvetica, sans-serif;
+}
+h5.hover{
+  color:hsl(57, 90,67);
+  font-weight: bold;
+  text-transform: uppercase;
+  cursor:none;
+
+}

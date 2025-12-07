@@ -1,0 +1,42 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  background-color: white;
+}
+h1 {
+  color: blue;
+  font-size: xx-large;
+  margin-top: 5px;
+  padding: 10px;
+}
+h2 {
+  color: blue;
+  margin-top: 1px;
+  padding: 20px;
+}
+p {
+  color: gray;
+  font-size: 18px;
+  margin-left: 10px;
+}
+.code-block {
+  background-color: #d9dfe4;
+  padding: 10px;
+  font-family: "Courier New", Courier, monospace;
+  margin: 15px 0;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  width: 600px;
+  margin-left: 5px;
+}
+
+.orderedList li {
+  margin-left: 40px;
+  line-height: 0.2px;
+  font-size:18px;
+  font-size: bold;
+
+}

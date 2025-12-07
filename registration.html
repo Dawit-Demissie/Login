@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA Compatabile" content="IE-edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Registration Form</title>
+    <link rel="stylesheet" href="registration.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h2>Registration Form</h2>
+
+      <form id="registerForm" onsubmit="return validateForm()">
+        <label for="fullname">Full Name</label>
+        <input type="text" id="fullname" placeholder="Enter full name" />
+        <div class="error" id="nameError">Please enter your full name.</div>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="Enter email" />
+        <div class="error" id="emailError">
+          Please enter a valid email address.
+        </div>
+        <label for="age">Age</label>
+        <input
+          type="number"
+          id="age"
+          min="10"
+          max="120"
+          placeholder="Enter age"
+        />
+        <div class="error" id="ageError">
+          Please enter a valid age between 10 and 120.
+        </div>
+
+        <label for="birthday">phone</label>
+        <input type="number" id="birthday" placeholder="phoneNumber" />
+        <div class="error" id="phoneError">Please select your phone number.</div>
+        <label for="birthday">nationality</label>
+        <select name="" id="nationallity">
+          <option value="">nationality</option>
+          <option value="ethiopia">Ethiopia</option>
+          <option value="foreign">foreign</option>
+        </select>
+        <div class="error" id="birthdayError">Please select your resedentail.</div>
+        <label for="image">Image</label>
+        <input type="file" id="birthday" />
+        <div class="error" id="birthdayError">Please select your image.</div>
+        <label for="birthday">Address</label>
+           <textarea name="" id="kebele" placeholder="kebele" required></textarea>
+           <textarea name="" id="woreda" placeholder="woreda" required></textarea>
+           <textarea name="" id="city" placeholder="city" required></textarea>
+           <textarea name="" id="zone" placeholder="zone" required></textarea>
+           <textarea name="" id="region" placeholder="region" required></textarea>
+          
+        <div class="error" id="birthdayError">Please select your address.</div>
+        <label for="year">Year</label>
+        <input type="number" id="year" />
+        <div class="error" id="birthdayError">Please select your year.</div>
+        <label for="birthday">Semister</label>
+        <select name="" id="semister">
+          <option value=""> Semister</option>
+          <option value="">1<sup>st</sup></option>
+          <option value=""><sup>2</sup>nd</option>
+        </select>
+        <div class="error" id="birthdayError">Please select your birthday.</div>
+        <label for="birthday">Birthday</label>
+        <input type="date" id="birthday" />
+        <div class="error" id="birthdayError">Please select your birthday.</div>
+        <label for="birthday">Birthday</label>
+        <input type="date" id="birthday" />
+        <div class="error" id="birthdayError">Please select your birthday.</div>
+      <select id="">
+        <option value="">select gender</option>
+        <option value=" male">male</option>
+        <option value=" female">female</option>
+      </select>
+        
+        <div class="error" id="sexError">Please select your sex.</div>
+
+        <select id="grade">
+          <option value="">Select Grade</option>
+          <option value="KG1">KG1</option>
+          <option value="KG2">KG2</option>
+          <option value="grade one">1</option>
+          <option value="grade two">2</option>
+          <option value="grade three">3</option>
+          <option value="grade four">4</option>
+          <option value="grade five">5</option>
+          <option value="grade six">6</option>
+          <option value="grade seven">7</option>
+          <option value="grade eight">8</option>
+          <option value="grade nine">9</option>
+          <option value="grade ten">10</option>
+          <option value="grade elven">11</option>
+          <option value="grade tholve">12</option>
+        </select>
+        <div class="error" id="gradeError">Please select your grade.</div>
+
+        <button type="submit">Register</button>
+      </form>
+
+      <!-- <div class="login-link">
+        Already have an account? <a href="login.html">Login here</a>
+      </div>
+    </div> -->
+
+    <script>
+      function validateForm() {
+        let valid = true;
+
+        // Get values
+        const name = document.getElementById("fullname").value.trim();
+        const email = document.getElementById("email").value.trim();
+        const password = document.getElementById("password").value.trim();
+        const age = parseInt(document.getElementById("age").value);
+        const birthday = document.getElementById("birthday").value;
+        const sex = document.getElementById("sex").value;
+        const grade = document.getElementById("grade").value;
+
+        // Error elements
+        const nameError = document.getElementById("nameError");
+        const emailError = document.getElementById("emailError");
+        const passwordError = document.getElementById("passwordError");
+        const ageError = document.getElementById("ageError");
+        const birthdayError = document.getElementById("birthdayError");
+        const sexError = document.getElementById("sexError");
+        const gradeError = document.getElementById("gradeError");
+
+        // Reset all errors
+        document
+          .querySelectorAll(".error")
+          .forEach((el) => (el.style.display = "none"));
+
+        // Name check
+        if (name === "") {
+          nameError.style.display = "block";
+          valid = false;
+        }
+
+        // Email check
+        const emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+        if (!email.match(emailPattern)) {
+          emailError.style.display = "block";
+          valid = false;
+        }
+
+        // Password check
+        if (password.length < 6) {
+          passwordError.style.display = "block";
+          valid = false;
+        }
+
+        // Age check
+        if (isNaN(age) || age < 10 || age > 120) {
+          ageError.style.display = "block";
+          valid = false;
+        }
+
+        // Birthday check
+        if (birthday === "") {
+          birthdayError.style.display = "block";
+          valid = false;
+        }
+
+        // Sex check
+        if (sex === "") {
+          sexError.style.display = "block";
+          valid = false;
+        }
+        if (grade === "") {
+          sexError.style.display = "block";
+          valid = false;
+        }
+        // Success
+        if (valid) {
+          alert(" Registration successful!");
+        }
+
+        return false; // prevent actual submission for demo
+      }
+    </script>
+
+    <script>
+      function goToReset() {
+        document.getElementById("forgot").style.display = "none";
+        document.getElementById("reset").style.display = "block";
+      }
+
+      function resetPassword() {
+        let newPass = document.getElementById("newPass").value;
+        let confirmPass = document.getElementById("confirmPass").value;
+
+        if (newPass === confirmPass && newPass.length > 5) {
+          alert("✅ Password successfully reset!");
+        } else {
+          alert("❌ Passwords do not match or too short!");
+        }
+      }
+      function togglePasswordVisibility() {
+        let newPass = document.getElementById("newPass");
+        let confirmPass = document.getElementById("confirmPass");
+        if (newPass.type === "password") {
+          newPass.type = "text";
+          confirmPass.type = "text";
+        } else {
+          newPass.type = "password";
+          confirmPass.type = "password";
+        }
+      }
+    </script>
+  </body>
+</html>

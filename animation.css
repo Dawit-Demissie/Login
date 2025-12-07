@@ -1,0 +1,42 @@
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: 0;
+}
+body {
+  padding: 30px;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+.block {
+  width: 500px;
+  height: 200px;
+  padding: 30px;
+  margin-top: 10px;
+  margin-left: 400px;
+  border-radius: 50px;
+  animation: scrolling linear;
+  animation-timeline: view();
+  animation-range: entry 0% cover 25%;
+  transition-timing-function: 3s ease-in-out;
+  text-align: center;
+}
+.scroll-element {
+  align-items: center;
+  justify-content: center;
+  display: block;
+}
+@keyframes scrolling {
+  from {
+    opacity: 0;
+    scale: 0;
+    transform: translateX(-100px);
+  }
+  to {
+    opacity: 1;
+    scale: 1.5;
+    transform: translateY(-100px);
+  }
+}
+
